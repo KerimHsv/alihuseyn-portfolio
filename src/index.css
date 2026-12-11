@@ -1,0 +1,204 @@
+@font-face {
+  font-family: 'Sofia Pro';
+  src: url('/fonts/SofiaPro-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sofia Pro';
+  src: url('/fonts/SofiaPro-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gebuk';
+  src: url('/fonts/Gebuk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Koltav';
+  src: url('/fonts/Koltav-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agency';
+  src: url('/fonts/agency.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 58 94% 94%;
+    --foreground: 214 38% 16%;
+    --primary: 26 81% 53%;
+    --primary-foreground: 58 94% 94%;
+    --secondary: 202 42% 62%;
+    --secondary-foreground: 214 38% 16%;
+    --muted: 48 100% 88%;
+    --muted-foreground: 214 20% 34%;
+    --accent: 46 100% 56%;
+    --accent-foreground: 214 38% 16%;
+  }
+
+  .dark {
+    --background: 214 38% 10%;
+    --foreground: 58 94% 94%;
+    --primary: 26 81% 53%;
+    --primary-foreground: 58 94% 94%;
+    --secondary: 202 42% 62%;
+    --secondary-foreground: 58 94% 94%;
+    --muted: 214 28% 18%;
+    --muted-foreground: 48 90% 84%;
+    --accent: 46 100% 56%;
+    --accent-foreground: 214 38% 16%;
+  }
+}
+
+@layer base {
+  body {
+    @apply text-foreground;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.15;
+    overflow: visible;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    text-shadow: 0 0 1px rgba(0,0,0,0.01);
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  p, span, a {
+    overflow: visible;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+  }
+
+  .font-sofia {
+    font-family: 'Sofia Pro', sans-serif;
+  }
+
+  .font-gebuk {
+    font-family: 'Gebuk', sans-serif;
+  }
+
+}
+
+@layer utilities {
+  @keyframes gradient {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  @keyframes glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(232, 127, 36, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(255, 200, 30, 0.75);
+    }
+  }
+  
+  @keyframes gradient-text {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes orange-flow {
+    0%, 100% {
+      background-position: 0% 50%;
+      filter: saturate(1.15) contrast(1.05);
+    }
+    50% {
+      background-position: 100% 50%;
+      filter: saturate(1.35) contrast(1.1);
+    }
+  }
+
+  
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+    will-change: background-position;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+    will-change: box-shadow;
+  }
+
+  .animate-gradient-text {
+    background-size: 200% 200%;
+    animation: gradient-text 3s ease infinite;
+    will-change: background-position;
+  }
+
+  .animated-orange-background {
+    background:
+      radial-gradient(ellipse at 15% 18%, rgba(255, 200, 30, 0.72) 0%, rgba(232, 127, 36, 0.55) 28%, transparent 58%),
+      radial-gradient(ellipse at 82% 12%, rgba(115, 165, 202, 0.52) 0%, rgba(254, 253, 223, 0.42) 30%, transparent 60%),
+      radial-gradient(ellipse at 50% 42%, rgba(232, 127, 36, 0.6) 0%, rgba(255, 200, 30, 0.42) 34%, transparent 66%),
+      radial-gradient(ellipse at 18% 82%, rgba(254, 253, 223, 0.65) 0%, rgba(255, 200, 30, 0.48) 32%, transparent 62%),
+      radial-gradient(ellipse at 88% 78%, rgba(115, 165, 202, 0.45) 0%, rgba(232, 127, 36, 0.36) 36%, transparent 66%),
+      linear-gradient(135deg, #FEFDDF 0%, #FFC81E 28%, #E87F24 58%, #73A5CA 100%);
+    background-size: 180% 180%;
+    animation: orange-flow 18s ease-in-out infinite;
+    will-change: background-position, filter;
+  }
+
+  .animated-navbar-background {
+    background:
+      linear-gradient(110deg, rgba(254, 253, 223, 0.88), rgba(255, 200, 30, 0.64), rgba(232, 127, 36, 0.62), rgba(115, 165, 202, 0.74), rgba(254, 253, 223, 0.88));
+    background-size: 300% 300%;
+    animation: orange-flow 12s ease-in-out infinite;
+    will-change: background-position, filter;
+  }
+}
+
